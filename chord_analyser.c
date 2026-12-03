@@ -201,7 +201,7 @@ char *key_sf[] = { "7♭","6♭","5♭","4♭","3♭","2♭","1♭","0♭","1♯
 
 // Print table of 30 keys based of circle of 5ths ( circle of 7 semitones / half steps )
 
-void showKeys( void ) {
+void showKeySignatures( void ) {
   printf("%12sChord Analyser\r\n\n\n","");
   printf( "KSig  Major RelMinor  Diatonic Scale\r\n");
   for ( int note = -49 ; note < 7*8 ; note+=7 ) { // rotate clockwise at 7 half step intervals from C♭ to C♯
@@ -512,7 +512,7 @@ void printChordMessage( int kbd ) {
     if ( key_is_minor == KEY_UNKNOWN ) {
       if ( line_count >= 0 ) {
         line_count = -1;
-        showKeys();
+        showKeySignatures();
       }
     } else {
       if ( chord_msg[0] ) {

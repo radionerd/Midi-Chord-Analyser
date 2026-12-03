@@ -33,7 +33,7 @@ void chord_analyser( int note, int velocity, int channel , int on );
 void listEnharmonicEquivalents(void);
 void listChords(void);
 void setArpegioMode( int mode );
-void showKeys( void );
+void showKeySignatures( void );
 
 #endif /* _CHORD_ANALYSER_H_ */
 

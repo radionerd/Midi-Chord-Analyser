@@ -6,7 +6,7 @@ Common block chords are displayed with their root note, quality and scale degree
 
 When running the app appears as a midi input device called ChordAnalyser
 
-The app uses Linux ALSA. Jack compatibility may be added later.
+The app uses Linux ALSA.
 
 ### Root note: 
 
@@ -166,6 +166,12 @@ qsynth &
  ~~~
 
  If things are not working as expected, visibility is the key
+
+### Sharp and Flat Characters
+
+For the best display ensure that the shell uses a UTF8 locale 
+
+e.g. en_GB.UTF-8
 
 ## Errors, omissions and improvements
 

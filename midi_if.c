@@ -58,12 +58,12 @@ void midi_action(snd_seq_t *seq_handle, int flush ) {
 	    setArpegioMode( ev->data.control.value>63 );
 	    break;
 	  case PEDAL_SOSTENUTO :
-	    if ( ev->data.control.value > 63 )
-	      listChords();
+	    if ( ev->data.control.value != 0 )
+	      listChords(); 
 	    break;
 	  case PEDAL_SOFT :
-	    if ( ev->data.control.value == 127 )
-	      showKeys();
+	    if ( ev->data.control.value != 0 )
+	      showKeySignatures();
 	    break;
 	  default:  
             printf("\r\nMIDI SND_SEQ_EVENT_CONTROLLER ev->data.control .channel=%d .param=%d .value=%d \r\n", (ev)->data.control.channel, (ev)->data.control.param, (ev)->data.control.value );
@@ -144,7 +144,7 @@ int main(int argc, char *argv[]) {
   pfd = (struct pollfd *)alloca(npfd * sizeof(struct pollfd));
   snd_seq_poll_descriptors(seq_handle, pfd, npfd, POLLIN);
   //printf("%s", help);  
-  showKeys( );
+  showKeySignatures( );
   while (1) {
     // Check configured midi connection every second
     clock_gettime(CLOCK_MONOTONIC_RAW, &ts);
