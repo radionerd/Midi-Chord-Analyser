@@ -496,9 +496,14 @@ void printChordMessage( int kbd ) {
            if ( scale_degree[0] == 0 )
              scale_degree = "    ";// Unicode confuses %4s
            const char * CLR_EOL = "\033[0K";       // ANSI Clear to end of line
-           printf( "\r\n%2s    %2s%s    %4s %3s %s %s %s %s",
+           char *optionalmsg = getOptionalChordNotesMsg( chord_id );
+           const char *ANSI_BOLD = "\033[1m";
+           const char *ANSI_NORMAL = "\033[0m"; 
+           if( optionalmsg[0] == 0 ) 
+             printf("%s",ANSI_BOLD); // Bold if no optional notes
+           printf( "\r\n%2s    %2s%s    %4s %3s %s %s %s %s%s",
              key_sf[num_sharps_flats+7], key_notes[num_sharps_flats+7][ key_note %NOTES_PER_OCTAVE ] , major_minor[key_is_minor],
-             scale_degree,EnharmonicEquivalents(notes),chord_msg,getOptNotesMsg(kbd,chord_id,root), getOptionalChordNotesMsg( chord_id ), CLR_EOL );
+             scale_degree,EnharmonicEquivalents(notes),chord_msg,getOptNotesMsg(kbd,chord_id,root), getOptionalChordNotesMsg( chord_id ), CLR_EOL,ANSI_NORMAL );
            chord_shown++;
          }
       }
